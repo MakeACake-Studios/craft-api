@@ -1,14 +1,16 @@
 package org.makeacake.craft.item
 
+import org.bukkit.NamespacedKey
 import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
 import org.makeacake.craft.action.ItemAction
 
 /**
- * A custom item representation within the server.
+ * Defines a custom item type with a reusable stack template and interaction behaviors.
  *
- * Defines an item that can be created or obtained by players,
- * assigning it unique properties and custom interaction behaviors.
+ * Each call to [createItemStack] clones the template and marks the resulting stack
+ * with the item's persistent identifier. Use [matches] to check whether a stack
+ * carries that identifier.
  *
  * @property key The unique identifier ([ItemKey]) of the custom item.
  * @property item The base vanilla [ItemStack] used as a template for this custom item.
@@ -59,5 +61,24 @@ class CustomItem(
         modifier(stack)
 
         return stack
+    }
+
+    /**
+     * Returns the unique identifier of this custom item.
+     *
+     * @return The same [ItemKey] exposed by [key].
+     */
+    fun key(): ItemKey {
+        return this.key
+    }
+
+    /**
+     * Returns the namespaced key used to identify this custom item in a stack's
+     * persistent data container.
+     *
+     * @return The [NamespacedKey] associated with this item's [key].
+     */
+    fun namespacedKey(): NamespacedKey {
+        return this.key.namespacedKey
     }
 }
